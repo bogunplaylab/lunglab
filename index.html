@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1723">
+<title>폐 건강 정밀관찰실</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./graphics.css">
+<link rel="stylesheet" href="./jh-brand.css">
+</head>
+<body>
+<main id="landingApp" class="landing-app graphic-device">
+  <img class="graphic-art" src="./assets/ui/landing-art.png" alt="" aria-hidden="true">
+  <h1 class="landing-heading">폐 건강 정밀관찰실</h1>
+  <button id="launchBtn" type="button">검사 장비 실행</button>
+  <p class="landing-instruction">인물 사진을 준비해 주세요.</p>
+</main>
+<main id="arApp" class="app graphic-device" data-camera="idle" hidden>
+  <img class="graphic-art" src="./assets/ui/scan-art.png" alt="" aria-hidden="true">
+  <header class="top">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"></div><div class="brand-text"><h1>폐 건강 정밀관찰실</h1></div></div>
+    <div id="status" class="status" data-mode="idle" role="status" aria-live="polite"><i></i><span id="statusText">대기 중</span></div>
+  </header>
+  <section id="stage" class="stage" aria-label="카메라 검사 화면">
+    <video id="camera" playsinline muted autoplay hidden></video>
+    <img id="lungOverlay" class="lung-overlay" src="./assets/healthy-lung.webp" alt="가상 사례 폐 모형" hidden>
+    <canvas id="overlay" aria-label="인물 가슴 추적 위치"></canvas>
+    <div class="corners" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+    <div id="intro" class="intro">
+      <div class="scanner-idle"><div class="idle-reticle" aria-hidden="true"></div><p>카메라를 시작해 주세요.</p></div>
+    </div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+    <div id="guide" class="guide" hidden>인물 사진 전체를 화면에 담아 주세요.</div>
+    <div id="scanProgress" class="scan-progress" hidden><span id="scanText">검사 중…</span><progress id="progress" max="100" value="0"></progress></div>
+    <span id="stageLabel" class="stage-label" hidden>인물 탐색 중</span>
+  </section>
+  <section class="controls" aria-label="카메라와 검사 조작">
+    <div class="progress-workflow">
+      <div class="scan-count" aria-live="polite"><span>검사 완료</span> <strong id="scanCount">0/3</strong></div>
+      <div class="patient-counts" aria-label="인물별 검사 진행 상태">
+        <span id="badgeA"><i class="case-dot"></i>인물 A <strong id="countA" hidden>0</strong><b id="doneA" class="checkmark" hidden>✓</b></span>
+        <span id="badgeB"><i class="case-dot"></i>인물 B <strong id="countB" hidden>0</strong><b id="doneB" class="checkmark" hidden>✓</b></span>
+        <span id="badgeC"><i class="case-dot"></i>인물 C <strong id="countC" hidden>0</strong><b id="doneC" class="checkmark" hidden>✓</b></span>
+      </div>
+    </div>
+    <div class="metrics" hidden aria-hidden="true">
+      <div><span>인식 횟수</span><strong id="foundCount">0</strong></div>
+      <div><span>놓침 횟수</span><strong id="lostCount">0</strong></div>
+      <div><span>탐색→인식</span><strong id="elapsed">—</strong></div>
+      <div><span>처리 속도</span><strong id="fps">—</strong></div>
+    </div>
+    <div class="buttons">
+      <label class="toggle" hidden><input id="showBounds" type="checkbox"> 전체 이미지 테두리</label>
+      <button id="cameraBtn" type="button">카메라 시작</button>
+      <button id="scanBtn" type="button" disabled>검사 시작</button>
+      <button id="analysisBtn" type="button" disabled>폐 모형 비교 시작</button>
+    </div>
+  </section>
+  <footer><span>교육용 가상 검사 · 실제 폐 모습만으로 흡연 기간을 판별할 수 없습니다.</span><span>© JH Studio</span></footer>
+</main>
+<main id="analysisApp" class="analysis-app graphic-device" data-zone="whole" hidden>
+  <img id="wholeArt" class="graphic-art" src="./assets/ui/compare-art.png" alt="" aria-hidden="true">
+  <img id="inspectionArt" class="graphic-art" src="./assets/ui/inspection-art.png" alt="" aria-hidden="true" hidden>
+  <header class="top analysis-top">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"></div><div class="brand-text"><h1>폐 건강 정밀관찰실</h1></div></div>
+    <nav class="zone-nav" aria-label="관찰 구역">
+      <button id="zoneWhole" type="button" aria-pressed="true">폐 모형 슬라이더</button>
+      <button id="zoneInspection" type="button" aria-pressed="false">정밀검사</button>
+    </nav>
+    <div class="status analysis-status">카메라 종료</div>
+  </header>
+  <section class="analysis-body" id="wholeBody" aria-label="폐 모형 슬라이더 구역">
+    <div class="compare-stage" id="compareStage">
+      <div class="compare-image" id="compareImage" aria-label="폐 전체 비교 이미지">
+        <img id="earlierCompare" alt="비흡연 가상 사례" draggable="false">
+        <img id="laterCompare" alt="흡연 가상 사례" draggable="false">
+        <div id="compareLine" class="compare-line"><span>‹ ›</span></div>
+      </div>
+      <div class="compare-caption" id="compareCaption" aria-live="off">
+        <span id="caseSingle" class="case-single">비흡연 사례</span>
+        <span id="caseLeft" class="case-position left-case" hidden></span>
+        <span id="caseRight" class="case-position right-case" hidden></span>
+      </div>
+      <div class="corners" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+    </div>
+    <aside class="compare-panel">
+      <div class="panel-heading"><h2>폐 모형 비교</h2><p>비교할 사례를 선택하고 경계를 오른쪽으로 밀어 보세요.</p></div>
+      <div class="case-buttons"><button id="case10" aria-pressed="true" type="button">비흡연 ↔ 10년</button><button id="case20" aria-pressed="false" type="button">비흡연 ↔ 20년</button><button id="case10to20" aria-pressed="false" type="button">10년 ↔ 20년</button></div>
+      <div class="range-wrap"><label for="compareRange">비교 슬라이더</label><input id="compareRange" type="range" min="0" max="100" value="0" aria-label="선택한 두 폐 모형의 비교 경계"><div class="range-labels"><span id="rangeStart">시작 · 비흡연</span><span id="rangeEnd">끝 · 10년 흡연</span></div><button id="middleBtn" type="button">동시 비교</button></div>
+      <div class="caution"><span class="info-dot">i</span><p>가상 사례입니다. 실제 손상 정도는 개인마다 다르며 흡연 기간이나 폐 색깔만으로 건강 상태를 판단할 수 없습니다.</p></div>
+      <div class="whole-actions"><button type="button" class="next-zone" id="nextInspection">정밀검사로 이동</button><button id="backAR" type="button">AR 검사로 돌아가기</button></div>
+    </aside>
+  </section>
+  <section id="inspectionBody" class="inspection-body" aria-label="정밀검사 구역" hidden>
+    <div class="inspection-select">
+      <div class="inspection-cases" aria-label="정밀검사 사례 선택">
+        <button type="button" class="inspection-case" id="inspectCase0" aria-pressed="true" data-case="0" disabled><img alt="" draggable="false" id="inspectThumb0"><span>비흡연 사례</span></button>
+        <button type="button" class="inspection-case" id="inspectCase1" aria-pressed="false" data-case="1" disabled><img alt="" draggable="false" id="inspectThumb1"><span>10년 흡연 사례</span></button>
+        <button type="button" class="inspection-case" id="inspectCase2" aria-pressed="false" data-case="2" disabled><img alt="" draggable="false" id="inspectThumb2"><span>20년 흡연 사례</span></button>
+      </div>
+    </div>
+    <div class="inspection-grid">
+      <article class="inspection-card" aria-label="기관지 확대 모형">
+        <h2>기관지</h2>
+        <div id="airwayStack" class="inspection-model" aria-live="off"></div>
+        <p>공기 통로의 넓이 · 벽의 두께 · 점액</p>
+      </article>
+      <article class="inspection-card" aria-label="폐포 확대 모형">
+        <h2>폐포</h2>
+        <div id="alveoliStack" class="inspection-model" aria-live="off"></div>
+        <p>폐포 사이의 벽 · 공기 공간의 크기</p>
+      </article>
+      <div id="inspectionStatus" class="detail-status" role="status" hidden></div>
+    </div>
+    <div class="inspection-bottom">
+      <span class="inspection-caution">가상 교육 모형입니다. 실제 손상 정도는 개인마다 다릅니다.</span>
+      <button type="button" id="backARInspection">AR 검사로 돌아가기</button>
+    </div>
+  </section>
+  <footer><span></span><span>© JH Studio</span></footer>
+</main>
+<script src="./jh-brand.js" defer></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

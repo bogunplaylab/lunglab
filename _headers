@@ -1,0 +1,33 @@
+/
+  Cache-Control: no-store
+/index.html
+  Cache-Control: no-store
+/app.js
+  Cache-Control: no-store
+/styles.css
+  Cache-Control: no-store
+/patients.html
+  Cache-Control: no-store
+/patient-a.html
+  Cache-Control: no-store
+
+/stabilizer.js
+  Cache-Control: no-store
+/lung-models.js
+  Cache-Control: no-store
+
+/detail-models.js
+  Cache-Control: no-store
+
+/graphics.css
+  Cache-Control: no-store
+
+/assets/patients.mind
+  Cache-Control: no-store
+/assets/patient-c.png
+  Cache-Control: no-store
+
+/jh-brand.css
+  Cache-Control: no-store
+/jh-brand.js
+  Cache-Control: no-store

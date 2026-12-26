@@ -1,0 +1,126 @@
+/* JH PlayLab brand kit, subdued monochrome application.
+   All graphics/controls remain independent of the pre-rendered backgrounds. */
+#jh-brand-root { position:static; }
+#landingApp .jh-brand-home {
+  position:absolute;
+  right:7.2%;
+  bottom:8.3%;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-end;
+  gap:clamp(5px,.7cqw,11px);
+  width:max-content;
+  max-width:85%;
+  z-index:4;
+}
+#landingApp .jh-brand-home .jh-brand-logo {
+  display:block;
+  width:clamp(96px,17.4cqw,195px);
+  max-width:53%;
+  height:auto;
+  object-fit:contain;
+  filter:grayscale(1) brightness(.83) contrast(.94);
+  opacity:.96;
+  pointer-events:none;
+}
+#landingApp .jh-brand-home .jh-info {
+  background:#102938b8;
+  color:#b9cbd5;
+  border:1px solid #6b8797;
+  border-radius:5px;
+  padding:clamp(4px,.5cqw,7px) clamp(6px,.75cqw,10px);
+  min-height:clamp(28px,3.2cqw,38px);
+  font:650 clamp(10px,1.2cqw,13px)/1.1 system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  white-space:nowrap;
+  box-shadow:none;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+#landingApp .jh-brand-home .jh-info:hover,
+#landingApp .jh-brand-home .jh-info:focus-visible { color:#f0f9fc; border-color:#b7cbd4; outline-offset:3px; }
+#landingApp .jh-brand-dialog {
+  position:fixed;
+  inset:0;
+  box-sizing:border-box;
+  width:min(88vw,570px);
+  max-width:calc(100vw - 24px);
+  max-height:calc(100vh - 24px);
+  max-height:calc(100dvh - 24px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  margin:auto;
+  border:4px solid #8796a7;
+  border-radius:23px;
+  padding:26px 25px 23px;
+  background:#f2f4f6;
+  color:#222b35;
+  box-shadow:inset 0 0 0 2px #dce1e6,0 16px 48px #000b;
+  text-align:center;
+  font:450 clamp(14px,1.8vw,17px)/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+#landingApp .jh-brand-dialog:not([open]) { display:none; }
+#landingApp .jh-brand-dialog::backdrop { background:rgba(1,10,18,.77); }
+#landingApp .jh-brand-dialog .jh-brand-dialog-logo {
+  display:block;
+  width:min(84%,340px);
+  height:auto;
+  margin:1px auto 17px;
+  filter:grayscale(1) contrast(1.02);
+}
+#landingApp .jh-brand-dialog h2 {
+  width:fit-content;
+  max-width:100%;
+  background:#d9e0e6;
+  color:#263642;
+  margin:0 auto 17px;
+  border-radius:22px;
+  padding:9px 18px;
+  font-size:clamp(17px,2.3vw,23px);
+  font-weight:850;
+  line-height:1.35;
+  letter-spacing:-.035em;
+}
+#landingApp .jh-brand-dialog p { margin:0 auto 15px; word-break:keep-all; overflow-wrap:break-word; }
+#landingApp .jh-brand-dialog .jh-warning {
+  border:1px solid #d1bfc4;
+  border-radius:12px;
+  background:#e9e1e3;
+  color:#26313b;
+  padding:14px 15px;
+  font-weight:720;
+}
+#landingApp .jh-brand-dialog small { color:#424b55; font-size:clamp(12px,1.5vw,14px); font-weight:650; }
+#landingApp .jh-brand-dialog .jh-close {
+  position:absolute;
+  right:9px;
+  top:8px;
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  min-height:36px;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#263642;
+  box-shadow:none;
+  font:400 29px/1 system-ui,sans-serif;
+  text-shadow:none;
+  cursor:pointer;
+}
+#landingApp .jh-brand-dialog .jh-close:focus-visible { outline:2px solid #4c6678; outline-offset:-2px; }
+.jh-brand-game { position:absolute; right:2.7%; bottom:.2%; color:#94adbf; font-size:.72cqw; pointer-events:none; }
+@container (max-width:550px) {
+  #landingApp .jh-brand-home{right:5.5%;bottom:4%;gap:5px;}
+  #landingApp .jh-brand-home .jh-brand-logo{width:clamp(85px,23cqw,120px);}
+  #landingApp .jh-brand-home .jh-info{min-height:25px;padding:4px 6px;font-size:9px;}
+}
+@media(max-height:490px) {
+  #landingApp .jh-brand-dialog{padding:13px 17px;max-height:calc(100dvh - 16px);font-size:14px;line-height:1.45;}
+  #landingApp .jh-brand-dialog .jh-brand-dialog-logo{width:min(74%,245px);margin-bottom:8px;}
+  #landingApp .jh-brand-dialog h2{font-size:17px;padding:6px 12px;margin-bottom:8px;}
+  #landingApp .jh-brand-dialog p{margin-bottom:8px;}
+  #landingApp .jh-brand-dialog .jh-warning{padding:8px 10px;}
+}
